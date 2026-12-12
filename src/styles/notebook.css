@@ -1,0 +1,323 @@
+/* ------------------------------------------------------------------
+   "The Origami Atelier Notebook" — Garv Bansal Portfolio Design System
+   Adapted from AIVolution's paper, ink, highlighter, tape & stamps.
+   ------------------------------------------------------------------ */
+
+:root {
+  --paper: #f3eee2;
+  --cream: #faf6ea;
+  --ink: #141414;
+  --pencil: #6b6860;
+  --marker: #ff5a1f;
+  --highlight: #ffe85c;
+  --pen: #2f6bff;
+  --redpen: #e5342b;
+  --mint: #3ae88a;
+  --pink: #ff8fb1;
+  --screen: #0c0f0e;
+  --kraft: #ba8c59;
+  --foldblue: #1b3a7a;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: "Bricolage Grotesque", "Syne", sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+.nb {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  overflow-x: clip;
+}
+
+.nb h1, .nb h2, .nb h3, .nb h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+/* ---------- surfaces & textures ---------- */
+.grain {
+  position: relative;
+}
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: multiply;
+  background-size: 220px 220px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dotgrid {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.16) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+.crease-grid {
+  background-image:
+    linear-gradient(rgba(47, 107, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 107, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(229, 52, 43, 0.05) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(229, 52, 43, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 64px 64px, 64px 64px;
+}
+
+/* Origami fold lines notation */
+.mountain-fold {
+  border-bottom: 2px dashed var(--redpen);
+  position: relative;
+}
+.valley-fold {
+  border-bottom: 2px dashed var(--pen);
+  position: relative;
+}
+
+/* Blue-ink grid flashlight pointer */
+.inkgrid {
+  background-image:
+    linear-gradient(rgba(47, 107, 255, 0.25) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 107, 255, 0.25) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(circle 160px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 60%, transparent 100%);
+  mask-image: radial-gradient(circle 160px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 60%, transparent 100%);
+}
+
+.blueprint {
+  background-color: var(--foldblue);
+  color: #eaf0ff;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Tear-off perforation */
+.perforation {
+  height: 16px;
+  background-image:
+    radial-gradient(circle at center, var(--hole, #e2dccb) 4.5px, transparent 5.5px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.2) 50%, transparent 50%);
+  background-size: 36px 16px, 12px 2px;
+  background-position: 0 0, 0 7px;
+  background-repeat: repeat-x;
+}
+
+/* Notebook label tag */
+.nb-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--pencil);
+}
+.nb-label > span:first-child {
+  color: var(--pen);
+  font-weight: 700;
+}
+
+/* Washi Tape with torn edges */
+.tape {
+  display: inline-block;
+  padding: 0.4rem 1.2rem;
+  background: rgba(255, 232, 92, 0.85);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  clip-path: polygon(0 8%, 2% 0, 98% 5%, 100% 0, 99% 90%, 97% 100%, 3% 95%, 0 100%);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transform: rotate(var(--r, -2deg));
+  transition: transform 0.25s ease;
+}
+.tape--stripe {
+  background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.35) 0 6px, transparent 6px 12px);
+}
+.tape--blue { background-color: rgba(155, 215, 255, 0.85); }
+.tape--pink { background-color: rgba(255, 143, 177, 0.85); }
+.tape--mint { background-color: rgba(58, 232, 138, 0.85); }
+
+/* Post-it Notes */
+.postit {
+  display: inline-block;
+  padding: 1rem 1.25rem;
+  background: var(--highlight);
+  color: var(--ink);
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1.15;
+  box-shadow: 2px 6px 14px rgba(0, 0, 0, 0.12);
+  transform: rotate(var(--r, -2deg));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.postit:hover {
+  transform: rotate(0deg) scale(1.02);
+  box-shadow: 4px 10px 20px rgba(0, 0, 0, 0.16);
+}
+.postit--pink { background: var(--pink); }
+.postit--blue { background: #9bd7ff; }
+.postit--mint { background: var(--mint); }
+
+/* Polaroid Frames */
+.polaroid {
+  display: block;
+  background: #ffffff;
+  padding: 0.75rem 0.75rem 2.2rem;
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.08);
+  transform: rotate(var(--r, 0deg));
+  color: var(--ink);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+.polaroid:hover {
+  box-shadow: 0 22px 42px -12px rgba(0, 0, 0, 0.4), 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #e8e3d8;
+}
+.polaroid__caption {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1.05;
+  margin-top: 0.8rem;
+}
+
+/* Rubber Stamps */
+.stamp {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border: 3px double var(--stamp, var(--redpen));
+  border-radius: 6px;
+  color: var(--stamp, var(--redpen));
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transform: rotate(var(--r, -6deg));
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  user-select: none;
+}
+.stamp--blue { --stamp: var(--pen); }
+.stamp--green { --stamp: #1e824c; }
+
+/* Die-cut stickers */
+.diecut {
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 12px rgba(0, 0, 0, 0.18));
+}
+.sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--bg, #fff);
+  color: var(--fg, var(--ink));
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  user-select: none;
+  cursor: grab;
+  transition: transform 0.15s ease;
+}
+.sticker:active { cursor: grabbing; }
+
+/* Sticker buttons */
+.btn-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  background: var(--bg, #fff);
+  color: var(--fg, var(--ink));
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.16));
+  transform: rotate(var(--r, 0deg));
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease;
+}
+.btn-sticker:hover {
+  transform: rotate(0deg) scale(1.04);
+  filter: drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 10px 20px rgba(0, 0, 0, 0.22));
+}
+
+/* Highlighter mark */
+.mark {
+  background-image: linear-gradient(104deg, transparent 0.5%, var(--mark, var(--highlight)) 2.4%, var(--mark, var(--highlight)) 96.5%, transparent 98%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding: 0 0.15em;
+  margin: 0 -0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Notebook paper margin line */
+.ruled-margin {
+  border-left: 2px solid rgba(229, 52, 43, 0.4);
+  padding-left: 1.5rem;
+}
+
+/* GSAP Hero Text Line Mask Animation */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+.mask-line > span {
+  display: block;
+  will-change: transform;
+}
+
+.strike {
+  position: relative;
+  display: inline-block;
+}
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 52%;
+  height: 0.09em;
+  background: var(--redpen);
+  transform: rotate(-3deg) scaleX(var(--sx, 0));
+  transform-origin: left center;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+}
+.strike.is-on::after, .is-visible .strike::after {
+  --sx: 1;
+}
+
+.squiggle {
+  text-decoration: underline wavy var(--marker);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+
+/* Physics Lanyard ID Card & Orbiting Socials */
+.idc.is-grabbed { cursor: grabbing !important; }
+.idc-orbit { position: absolute; left: 50%; top: 50%; width: 0; height: 0; z-index: 10; pointer-events: none; }
+.idc-spin { position: absolute; inset: 0; animation: idc-spin 10s linear infinite; }
+.idc-orbit li { position: absolute; left: 0; top: 0; transform: rotate(var(--a)) translateX(130px) rotate(calc(-1 * var(--a))); }
+.idc-counter { display: block; animation: idc-spin 10s linear infinite reverse; }
+.idc-pop { display: block; transform: translate(-50%, -50%) scale(0); opacity: 0; transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s; transition-delay: calc(var(--i) * 70ms); }
+.idc-orbit.is-open .idc-pop { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+.idc-orbit:hover .idc-spin, .idc-orbit:hover .idc-counter { animation-play-state: paused; }
+@keyframes idc-spin { to { transform: rotate(360deg); } }
